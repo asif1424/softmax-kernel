@@ -1,0 +1,115 @@
+== Funk-Hecke eigenvalue formula vs quadrature ==
+ok
+== multiplicity / dimension formulas ==
+ok
+== trace identity  sum N lam^2 = lam_0(2 beta) ==
+ok
+== monotone decrease of lam_n in n ==
+ok
+== Bessel bounds ==
+ok
+== Chebyshev tail bound ==
+ok
+== actual sup error of Chebyshev truncation vs U_g ==
+beta=1.0 g=1 sup-err=0.321898  U_g=0.321898
+beta=1.0 g=3 sup-err=0.00606555  U_g=0.00606555
+beta=1.0 g=6 sup-err=3.40926e-6  U_g=3.40926e-6
+beta=4.0 g=1 sup-err=23.7773  U_g=23.7773
+beta=4.0 g=3 sup-err=4.25837  U_g=4.25837
+beta=4.0 g=6 sup-err=0.107438  U_g=0.107438
+== ratio U_g / L_g and its limit C_d ==
+d=2 beta=1.0 ratios g=5,20,80,320: ['1.52141', '1.44705', '1.42289', '1.41641']  C_d=1.41421
+d=3 beta=1.0 ratios g=5,20,80,320: ['1.75417', '1.64276', '1.60805', '1.59887']  C_d=1.59577
+d=4 beta=1.0 ratios g=5,20,80,320: ['2.16117', '2.04745', '2.01234', '2.00312']  C_d=2.0
+d=6 beta=1.0 ratios g=5,20,80,320: ['3.31267', '3.39685', '3.44386', '3.45878']  C_d=3.4641
+d=8 beta=1.0 ratios g=5,20,80,320: ['4.90671', '5.71754', '6.14073', '6.27605']  C_d=6.32456
+== high-dimensional corollary:  sqrt(d'+1-r) lam_1 > beta/sqrt(2d') for r<=d'/2 ==
+ok
+== mean / variance / covariance identities (MC, 4e6 draws) ==
+mean 0.60848 vs 0.61038 | var 26.20084 vs 26.20689 | relvar 70.32524 vs cosh-1 70.34147 | cov 1.27098 vs 1.27156
+mean 1.97524 vs 1.97514 | var 0.31590 vs 0.31638 | relvar 0.08097 vs cosh-1 0.08110 | cov 0.00123 vs 0.00168
+mean 1.28887 vs 1.28756 | var 14.54439 vs 14.55282 | relvar 8.77320 vs cosh-1 8.77829 | cov 0.45041 vs 0.44543
+mean 0.60411 vs 0.60528 | var 7.18725 vs 7.18636 | relvar 19.61772 vs cosh-1 19.61529 | cov 0.02512 vs 0.02730
+
+== attention lower-bound configuration: exact moments ==
+beta=1.0: sigma_D^2/e^2b=0.7476 (>= 0.7293), sigma_S^2/e^2b=0.7476 (<=1.3), K^2 e^(2b-2)=1.0000 (<=1)
+beta=1.5: sigma_D^2/e^2b=0.8642 (>= 0.7293), sigma_S^2/e^2b=1.1008 (<=1.3), K^2 e^(2b-2)=0.4809 (<=1)
+beta=2.0: sigma_D^2/e^2b=0.8647 (>= 0.7293), sigma_S^2/e^2b=1.1310 (<=1.3), K^2 e^(2b-2)=0.4367 (<=1)
+beta=3.0: sigma_D^2/e^2b=0.8647 (>= 0.7293), sigma_S^2/e^2b=1.1353 (<=1.3), K^2 e^(2b-2)=0.4070 (<=1)
+beta=5.0: sigma_D^2/e^2b=0.8647 (>= 0.7293), sigma_S^2/e^2b=1.1353 (<=1.3), K^2 e^(2b-2)=0.3890 (<=1)
+beta=10.0: sigma_D^2/e^2b=0.8647 (>= 0.7293), sigma_S^2/e^2b=1.1353 (<=1.3), K^2 e^(2b-2)=0.3777 (<=1)
+
+PZ prob >= 0.06630; p0 = 0.03296 (claim >= 1/40 = 0.025)
+ratio bound: D^2/S^2 >= 0.006078 / (1.3 + 4e^2 m e^-4b);  4e^2 = 29.556
+min of lhs/rhs over x: 1.4034594051323872
+
+== attention lower bound: simulation ==
+beta=1.0 m=    16 e^4b=     54.6 median|err|/Bv=0.2003 median/min(1,e^2b/sqrt m)=0.200  P(err>=thr)=0.9718
+beta=1.0 m=   256 e^4b=     54.6 median|err|/Bv=0.0497 median/min(1,e^2b/sqrt m)=0.108  P(err>=thr)=0.9505
+beta=1.0 m=  4096 e^4b=     54.6 median|err|/Bv=0.0125 median/min(1,e^2b/sqrt m)=0.108  P(err>=thr)=0.9472
+beta=1.0 m= 65536 e^4b=     54.6 median|err|/Bv=0.0032 median/min(1,e^2b/sqrt m)=0.110  P(err>=thr)=0.9545
+beta=2.0 m=    16 e^4b=   2981.0 median|err|/Bv=0.8465 median/min(1,e^2b/sqrt m)=0.847  P(err>=thr)=0.9921
+beta=2.0 m=   256 e^4b=   2981.0 median|err|/Bv=0.5758 median/min(1,e^2b/sqrt m)=0.576  P(err>=thr)=0.9897
+beta=2.0 m=  4096 e^4b=   2981.0 median|err|/Bv=0.1503 median/min(1,e^2b/sqrt m)=0.176  P(err>=thr)=0.9693
+beta=2.0 m= 65536 e^4b=   2981.0 median|err|/Bv=0.0379 median/min(1,e^2b/sqrt m)=0.178  P(err>=thr)=0.9755
+beta=3.0 m=    16 e^4b= 162754.8 median|err|/Bv=0.8441 median/min(1,e^2b/sqrt m)=0.844  P(err>=thr)=0.9927
+beta=3.0 m=   256 e^4b= 162754.8 median|err|/Bv=0.8868 median/min(1,e^2b/sqrt m)=0.887  P(err>=thr)=0.9923
+beta=3.0 m=  4096 e^4b= 162754.8 median|err|/Bv=0.7714 median/min(1,e^2b/sqrt m)=0.771  P(err>=thr)=0.9917
+beta=3.0 m= 65536 e^4b= 162754.8 median|err|/Bv=0.2897 median/min(1,e^2b/sqrt m)=0.290  P(err>=thr)=0.9795
+
+== asymptotic median 0.6745 sigma_D / (2 K0 sqrt(m)), in units of B_v ==
+beta=1.0 m=    16 theory=0.1982
+beta=1.0 m=   256 theory=0.0495
+beta=1.0 m=  4096 theory=0.0124
+beta=1.0 m= 65536 theory=0.0031
+beta=2.0 m=    16 theory=2.3828  (>= 1, not shown in Table 8)
+beta=2.0 m=   256 theory=0.5957
+beta=2.0 m=  4096 theory=0.1489
+beta=2.0 m= 65536 theory=0.0372
+beta=3.0 m=    16 theory=18.2389  (>= 1, not shown in Table 8)
+beta=3.0 m=   256 theory=4.5597  (>= 1, not shown in Table 8)
+beta=3.0 m=  4096 theory=1.1399  (>= 1, not shown in Table 8)
+beta=3.0 m= 65536 theory=0.2850
+{'d': 2, 'beta': 1.0, 'g': 1, 'rank': 3, 'lower': 0.19455814009423236, 'upper': 0.32189774272206684, 'ratio': 1.654506681479165}
+{'d': 2, 'beta': 1.0, 'g': 2, 'rank': 5, 'lower': 0.03159129915918595, 'upper': 0.05040240318799028, 'ratio': 1.5954520557706957}
+{'d': 2, 'beta': 1.0, 'g': 4, 'rank': 9, 'lower': 0.00038522863961038933, 'upper': 0.0005913128972327453, 'ratio': 1.534966086194382}
+{'d': 2, 'beta': 1.0, 'g': 8, 'rank': 17, 'lower': 7.813901205471541e-09, 'upper': 1.1613421437211003e-08, 'ratio': 1.4862513783868827}
+{'d': 2, 'beta': 1.0, 'g': 12, 'rank': 25, 'lower': 2.8240464361708742e-14, 'upper': 4.138532575524262e-14, 'ratio': 1.4654619423098794}
+{'d': 3, 'beta': 1.0, 'g': 1, 'rank': 4, 'lower': 0.1622544565546832, 'upper': 0.32189774272206684, 'ratio': 1.9839069419555848}
+{'d': 3, 'beta': 1.0, 'g': 2, 'rank': 9, 'lower': 0.026838158767236917, 'upper': 0.05040240318799028, 'ratio': 1.8780127066510899}
+{'d': 3, 'beta': 1.0, 'g': 4, 'rank': 25, 'lower': 0.00033268902378783845, 'upper': 0.0005913128972327453, 'ratio': 1.7773742292436912}
+{'d': 3, 'beta': 1.0, 'g': 8, 'rank': 81, 'lower': 6.826329837208667e-09, 'upper': 1.1613421437211003e-08, 'ratio': 1.7012687218699953}
+{'d': 3, 'beta': 1.0, 'g': 12, 'rank': 169, 'lower': 2.4781630151603452e-14, 'upper': 4.138532575524262e-14, 'ratio': 1.670000137281722}
+{'d': 3, 'beta': 4.0, 'g': 1, 'rank': 4, 'lower': 7.815128665965436, 'upper': 23.77729777359901, 'ratio': 3.042470417300762}
+{'d': 3, 'beta': 4.0, 'g': 2, 'rank': 9, 'lower': 4.078295112708239, 'upper': 10.932919023030797, 'ratio': 2.6807572088059777}
+{'d': 3, 'beta': 4.0, 'g': 4, 'rank': 25, 'lower': 0.6206729297444581, 'upper': 1.425816050882931, 'ratio': 2.2972099837993007}
+{'d': 3, 'beta': 4.0, 'g': 8, 'rank': 81, 'lower': 0.0025878667182667806, 'upper': 0.005157942679642761, 'ratio': 1.993125319489902}
+{'d': 3, 'beta': 4.0, 'g': 12, 'rank': 169, 'lower': 2.1688482352559654e-06, 'upper': 4.054816248279966e-06, 'ratio': 1.869571223272531}
+{'d': 8, 'beta': 1.0, 'g': 1, 'rank': 9, 'lower': 0.07794097546180209, 'upper': 0.32189774272206684, 'ratio': 4.1300194257874665}
+{'d': 8, 'beta': 1.0, 'g': 2, 'rank': 44, 'lower': 0.01150013111841513, 'upper': 0.05040240318799028, 'ratio': 4.382767697950943}
+{'d': 8, 'beta': 1.0, 'g': 4, 'rank': 450, 'lower': 0.00012433381533909804, 'upper': 0.0005913128972327453, 'ratio': 4.755849369055765}
+{'d': 8, 'beta': 1.0, 'g': 8, 'rank': 9867, 'lower': 2.2344643046663792e-09, 'upper': 1.1613421437211003e-08, 'ratio': 5.197407455987517}
+{'d': 8, 'beta': 1.0, 'g': 12, 'rank': 82212, 'lower': 7.598632329434214e-15, 'upper': 4.138532575524262e-14, 'ratio': 5.446417718479627}
+{2: 1.4142135623730951, 3: 1.5957691216057308, 4: 2.0, 8: 6.324555320336759}
+rff 2 7.252532552777832 10.256629897690775
+rff 4 6.286483475044277 12.572966950088555
+rff 8 4.501834536702374 12.733110914728194
+rff 16 3.40376580993425 13.615063239737
+rff 32 2.5835348998052137 14.614680376674995
+rff 64 1.6583307829945657 13.266646263956526
+rff 128 1.2597907810046802 14.2529056659953
+rff 256 0.8672390429051124 13.8758246864818
+rff 512 0.6919175333144134 15.656306554511701
+rff 1024 0.4563248452035067 14.602395046512214
+rff 2048 0.3008822480318066 13.616376187004365
+rff 4096 0.20598609058214723 13.183109797257423
+rff 8192 0.14768302946980436 13.36674196534674
+{'R': 1.0, 'd': 16, 'beta': np.float64(0.25), 'eps': 0.05, 'm_new': np.float64(244752.57966775), 'm_hoeff': np.float64(1150324.9270360977)}
+{'R': 1.0, 'd': 64, 'beta': np.float64(0.125), 'eps': 0.05, 'm_new': np.float64(321292.3522949952), 'm_hoeff': np.float64(3487859.5418239767)}
+{'R': 1.0, 'd': 256, 'beta': np.float64(0.0625), 'eps': 0.05, 'm_new': np.float64(500325.81496849045), 'm_hoeff': np.float64(12470288.333165172)}
+{'R': 1.0, 'd': 1024, 'beta': np.float64(0.03125), 'eps': 0.05, 'm_new': np.float64(1115366.9350159066), 'm_hoeff': np.float64(48373541.10501697)}
+{'R': 2.0, 'd': 64, 'beta': np.float64(0.5), 'eps': 0.05, 'm_new': np.float64(3316754.9434043188), 'm_hoeff': np.float64(8638926.41120212)}
+{'R': 4.0, 'd': 64, 'beta': np.float64(2.0), 'eps': 0.05, 'm_new': np.float64(112942540.22556448), 'm_hoeff': np.float64(225020918.3549119)}
+stability bound: max lhs/bound over random trials = 0.975105032550815
+
+All assertions passed. Results written to numerics.json and attn_rows.npy.
